@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Localidades de São Tomé e Príncipe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde: #1a6b3a;
+      --verde-claro: #2d9e58;
+      --amarelo: #f5c800;
+      --preto: #0e0e0e;
+      --branco: #f9f7f2;
+      --cinza: #e8e4dc;
+      --cinza-texto: #6b6660;
+      --vermelho: #c0392b;
+      --sombra: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--branco);
+      color: var(--preto);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--verde);
+      color: white;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo .flag {
+      width: 38px;
+      height: 26px;
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flag-stripe { flex: 1; }
+    .flag-green-top { background: #12974f; }
+    .flag-yellow { background: #f5c800; flex: 2; position: relative; display: flex; align-items: center; }
+    .flag-green-bot { background: #12974f; }
+    .flag-red-triangle {
+      width: 0; height: 0;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-left: 18px solid #c0392b;
+      position: absolute; left: 0;
+    }
+    .flag-stars { position: absolute; right: 4px; display: flex; gap: 2px; }
+    .flag-stars span { color: #0e0e0e; font-size: 7px; }
+
+    .header-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .header-logo p {
+      font-size: 0.72rem;
+      opacity: 0.75;
+      font-weight: 300;
+    }
+
+    .api-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #aaa;
+      transition: background 0.3s;
+    }
+    .status-dot.online { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+    .status-dot.offline { background: #f87171; }
+
+    /* NAVEGAÇÃO */
+    nav {
+      background: white;
+      border-bottom: 2px solid var(--cinza);
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      overflow-x: auto;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--cinza-texto);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    nav button:hover { color: var(--verde); }
+    nav button.ativo {
+      color: var(--verde);
+      border-bottom-color: var(--verde);
+      font-weight: 600;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* SECÇÕES */
+    .secao { display: none; }
+    .secao.ativa { display: block; }
+
+    .secao-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--verde);
+      margin-bottom: 0.3rem;
+    }
+
+    .secao-desc {
+      font-size: 0.88rem;
+      color: var(--cinza-texto);
+      margin-bottom: 1.8rem;
+    }
+
+    /* CARDS GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--cinza);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-nome {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--preto);
+    }
+
+    .card-detalhe {
+      font-size: 0.78rem;
+      color: var(--cinza-texto);
+      margin-top: 4px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: var(--verde);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    /* TABELA */
+    .tabela-container {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--cinza);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: var(--verde);
+      color: white;
+    }
+
+    thead th {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--cinza);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f0faf4; }
+
+    tbody td {
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      color: var(--preto);
+    }
+
+    .acoes {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-editar, .btn-apagar {
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-editar { background: #e8f5ee; color: var(--verde); }
+    .btn-apagar { background: #fdecea; color: var(--vermelho); }
+    .btn-editar:hover, .btn-apagar:hover { opacity: 0.75; }
+
+    /* FORMULÁRIOS */
+    .form-card {
+      background: white;
+      border: 1px solid var(--cinza);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: var(--sombra);
+      max-width: 520px;
+    }
+
+    .form-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--verde);
+      margin-bottom: 1.4rem;
+    }
+
+    .form-grupo {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cinza-texto);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--cinza);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--preto);
+      background: var(--branco);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--verde-claro);
+    }
+
+    .btn-primario {
+      background: var(--verde);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primario:hover { background: var(--verde-claro); transform: translateY(-1px); }
+    .btn-primario:active { transform: translateY(0); }
+
+    .btn-secundario {
+      background: var(--cinza);
+      color: var(--preto);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-secundario:hover { background: #d5d0c8; }
+
+    /* PESQUISA */
+    .pesquisa-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pesquisa-bar input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1.5px solid var(--cinza);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .pesquisa-bar input:focus { border-color: var(--verde-claro); }
+
+    .pesquisa-bar button {
+      background: var(--verde);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .pesquisa-bar button:hover { background: var(--verde-claro); }
+
+    /* ESTATÍSTICAS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--cinza);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .stat-numero {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--verde);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--cinza-texto);
+      margin-top: 6px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ALERTAS */
+    .alerta {
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .alerta.sucesso { background: #e8f5ee; color: var(--verde); border-left: 4px solid var(--verde); display: block; }
+    .alerta.erro { background: #fdecea; color: var(--vermelho); border-left: 4px solid var(--vermelho); display: block; }
+    .alerta.info { background: #e8f4fd; color: #1a6b9a; border-left: 4px solid #1a6b9a; display: block; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.aberto { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--verde);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-acoes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+
+    /* LOADING */
+    .loading-spinner {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 3px solid var(--cinza);
+      border-top-color: var(--verde);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .carregando {
+      text-align: center;
+      padding: 3rem;
+      color: var(--cinza-texto);
+      font-size: 0.9rem;
+    }
+
+    .vazio {
+      text-align: center;
+      padding: 3rem;
+      color: var(--cinza-texto);
+      font-size: 0.9rem;
+    }
+
+    .vazio span { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+
+    /* DISTRITO TAG */
+    .tag-distrito {
+      display: inline-block;
+      background: #e8f5ee;
+      color: var(--verde);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 10px;
+    }
+
+    /* TOPO SECÇÃO */
+    .secao-topo {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 600px) {
+      header { padding: 0 1rem; }
+      nav { padding: 0 0.5rem; }
+      main { padding: 1.2rem 1rem; }
+      .secao-titulo { font-size: 1.4rem; }
+      .header-logo h1 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo">
+    <div class="flag">
+      <div class="flag-stripe flag-green-top"></div>
+      <div class="flag-stripe flag-yellow">
+        <div class="flag-red-triangle"></div>
+        <div class="flag-stars"><span>★</span><span>★</span></div>
+      </div>
+      <div class="flag-stripe flag-green-bot"></div>
+    </div>
+    <div>
+      <h1>GeoSTP</h1>
+      <p>Gestão de Localidades</p>
+    </div>
+  </div>
+  <div class="api-status">
+    <div class="status-dot" id="statusDot"></div>
+    <span id="statusTexto">A verificar...</span>
+  </div>
+</header>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <button class="ativo" onclick="mudarSecao('distritos', this)">🗺️ Distritos</button>
+  <button onclick="mudarSecao('localidades', this)">📍 Localidades</button>
+  <button onclick="mudarSecao('lugares', this)">🏘️ Lugares (BD)</button>
+  <button onclick="mudarSecao('adicionar', this)">➕ Adicionar</button>
+  <button onclick="mudarSecao('pesquisar', this)">🔍 Pesquisar</button>
+  <button onclick="mudarSecao('estatisticas', this)">📊 Estatísticas</button>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ALERTA GLOBAL -->
+  <div id="alertaGlobal" class="alerta"></div>
+
+  <!-- SECÇÃO: DISTRITOS -->
+  <section id="sec-distritos" class="secao ativa">
+    <div class="secao-topo">
+      <div>
+        <h2 class="secao-titulo">Distritos de STP</h2>
+        <p class="secao-desc">Os 7 distritos oficiais de São Tomé e Príncipe</p>
+      </div>
+      <button class="btn-primario" onclick="carregarDistritos()">↻ Atualizar</button>
+    </div>
+    <div id="listaDistritos" class="grid">
+      <div class="carregando"><span class="loading-spinner"></span>A carregar distritos...</div>
+    </div>
+  </section>
+
+  <!-- SECÇÃO: LOCALIDADES -->
+  <section id="sec-localidades" class="secao">
+    <div class="secao-topo">
+      <div>
+        <h2 class="secao-titulo">Localidades por Distrito</h2>
+        <p class="secao-desc">Todas as localidades agrupadas por distrito</p>
+      </div>
+      <button class="btn-primario" onclick="carregarLocalidades()">↻ Atualizar</button>
+    </div>
+    <div id="listaLocalidades">
+      <div class="carregando"><span class="loading-spinner"></span>A carregar localidades...</div>
+    </div>
+  </section>
+
+  <!-- SECÇÃO: LUGARES (BD) -->
+  <section id="sec-lugares" class="secao">
+    <div class="secao-topo">
+      <div>
+        <h2 class="secao-titulo">Lugares na Base de Dados</h2>
+        <p class="secao-desc">Gerir lugares guardados na base de dados</p>
+      </div>
+      <button class="btn-primario" onclick="carregarLugares()">↻ Atualizar</button>
+    </div>
+    <div id="listaLugares">
+      <div class="carregando"><span class="loading-spinner"></span>A carregar lugares...</div>
+    </div>
+  </section>
+
+  <!-- SECÇÃO: ADICIONAR -->
+  <section id="sec-adicionar" class="secao">
+    <h2 class="secao-titulo">Adicionar Lugar</h2>
+    <p class="secao-desc">Adicionar um novo lugar à base de dados</p>
+    <div id="alertaForm" class="alerta"></div>
+    <div class="form-card">
+      <h3 class="form-titulo">Novo Lugar</h3>
+      <div class="form-grupo">
+        <label>Nome do Lugar</label>
+        <input type="text" id="inputNome" placeholder="Ex: Praia Lagarto">
+      </div>
+      <div class="form-grupo">
+        <label>Distrito</label>
+        <select id="selectDistrito">
+          <option value="">-- Selecionar Distrito --</option>
+          <option>Água Grande</option>
+          <option>Mé-Zóchi</option>
+          <option>Cantagalo</option>
+          <option>Lobata</option>
+          <option>Lembá</option>
+          <option>Cauê</option>
+          <option>Pagué</option>
+        </select>
+      </div>
+      <button class="btn-primario" onclick="adicionarLugar()">Adicionar Lugar</button>
+    </div>
+  </section>
+
+  <!-- SECÇÃO: PESQUISAR -->
+  <section id="sec-pesquisar" class="secao">
+    <h2 class="secao-titulo">Pesquisar</h2>
+    <p class="secao-desc">Pesquisar distritos e localidades por nome</p>
+    <div class="pesquisa-bar">
+      <input type="text" id="inputPesquisa" placeholder="Ex: Água Grande, Trindade..." onkeypress="if(event.key==='Enter') pesquisar()">
+      <button onclick="pesquisar()">Pesquisar</button>
+    </div>
+    <div id="resultadosPesquisa"></div>
+  </section>
+
+  <!-- SECÇÃO: ESTATÍSTICAS -->
+  <section id="sec-estatisticas" class="secao">
+    <div class="secao-topo">
+      <div>
+        <h2 class="secao-titulo">Estatísticas</h2>
+        <p class="secao-desc">Resumo dos dados de localidades de STP</p>
+      </div>
+      <button class="btn-primario" onclick="carregarEstatisticas()">↻ Atualizar</button>
+    </div>
+    <div id="conteudoEstatisticas">
+      <div class="carregando"><span class="loading-spinner"></span>A carregar estatísticas...</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL EDITAR -->
+<div class="modal-overlay" id="modalEditar">
+  <div class="modal">
+    <h3>✏️ Editar Lugar</h3>
+    <input type="hidden" id="editId">
+    <div class="form-grupo">
+      <label>Nome do Lugar</label>
+      <input type="text" id="editNome" placeholder="Nome do lugar">
+    </div>
+    <div class="form-grupo">
+      <label>Distrito</label>
+      <select id="editDistrito">
+        <option>Água Grande</option>
+        <option>Mé-Zóchi</option>
+        <option>Cantagalo</option>
+        <option>Lobata</option>
+        <option>Lembá</option>
+        <option>Cauê</option>
+        <option>Pagué</option>
+      </select>
+    </div>
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-primario" onclick="guardarEdicao()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAR APAGAR -->
+<div class="modal-overlay" id="modalApagar">
+  <div class="modal">
+    <h3>🗑️ Confirmar Remoção</h3>
+    <p style="color: var(--cinza-texto); font-size: 0.92rem;">Tens a certeza que queres remover este lugar? Esta ação não pode ser desfeita.</p>
+    <input type="hidden" id="apagarId">
+    <div class="modal-acoes">
+      <button class="btn-secundario" onclick="fecharModalApagar()">Cancelar</button>
+      <button class="btn-primario" style="background: var(--vermelho);" onclick="confirmarApagar()">Remover</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── CONFIGURAÇÃO ───────────────────────────────────────────
+  const API_URL = 'http://localhost:8000';
+  const API_KEY = 'stp-localidades-2025-key';
+
+  const headers = {
+    'Content-Type': 'application/json',
+    'X-API-Key': API_KEY
+  };
+
+  // ─── UTILIDADES ─────────────────────────────────────────────
+  function mostrarAlerta(msg, tipo, elementoId = 'alertaGlobal') {
+    const el = document.getElementById(elementoId);
+    el.textContent = msg;
+    el.className = `alerta ${tipo}`;
+    setTimeout(() => { el.className = 'alerta'; }, 4000);
+  }
+
+  function mudarSecao(id, btn) {
+    document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('ativo'));
+    document.getElementById(`sec-${id}`).classList.add('ativa');
+    btn.classList.add('ativo');
+
+    // Carregar dados ao mudar de secção
+    if (id === 'distritos') carregarDistritos();
+    if (id === 'localidades') carregarLocalidades();
+    if (id === 'lugares') carregarLugares();
+    if (id === 'estatisticas') carregarEstatisticas();
+  }
+
+  // ─── VERIFICAR STATUS DA API ─────────────────────────────────
+  async function verificarStatus() {
+    try {
+      const res = await fetch(`${API_URL}/health`);
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusTexto');
+      if (res.ok) {
+        dot.className = 'status-dot online';
+        txt.textContent = 'API Online';
+      } else {
+        dot.className = 'status-dot offline';
+        txt.textContent = 'API com erros';
+      }
+    } catch {
+      document.getElementById('statusDot').className = 'status-dot offline';
+      document.getElementById('statusTexto').textContent = 'API Offline';
+    }
+  }
+
+  // ─── DISTRITOS ───────────────────────────────────────────────
+  async function carregarDistritos() {
+    const el = document.getElementById('listaDistritos');
+    el.innerHTML = '<div class="carregando"><span class="loading-spinner"></span>A carregar...</div>';
+    try {
+      const res = await fetch(`${API_URL}/distritos`, { headers });
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const distritos = await res.json();
+
+      const icones = ['🌊', '🌿', '⛰️', '🌴', '🦜', '☀️', '🏝️'];
+      el.innerHTML = distritos.map((d, i) => `
+        <div class="card">
+          <div class="card-icon">${icones[i % icones.length]}</div>
+          <div class="card-nome">${d}</div>
+          <div class="card-detalhe">Distrito oficial de STP</div>
+          <span class="card-badge">Distrito</span>
+        </div>
+      `).join('');
+    } catch (e) {
+      el.innerHTML = `<div class="alerta erro" style="display:block">Erro ao carregar distritos: ${e.message}</div>`;
+    }
+  }
+
+  // ─── LOCALIDADES ─────────────────────────────────────────────
+  async function carregarLocalidades() {
+    const el = document.getElementById('listaLocalidades');
+    el.innerHTML = '<div class="carregando"><span class="loading-spinner"></span>A carregar...</div>';
+    try {
+      const res = await fetch(`${API_URL}/localidades`, { headers });
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const dados = await res.json();
+
+      let html = '';
+      for (const [distrito, localidades] of Object.entries(dados)) {
+        html += `
+          <div style="margin-bottom: 1.5rem;">
+            <h3 style="font-family: 'Playfair Display', serif; color: var(--verde); font-size: 1.1rem; margin-bottom: 0.8rem; padding-bottom: 6px; border-bottom: 2px solid var(--cinza);">
+              📍 ${distrito} <span style="font-size: 0.78rem; font-weight: 400; color: var(--cinza-texto); font-family: 'DM Sans', sans-serif;">(${localidades.length} localidades)</span>
+            </h3>
+            <div class="grid">
+              ${localidades.map(l => `
+                <div class="card" style="padding: 0.9rem 1.1rem;">
+                  <div class="card-nome" style="font-size: 0.9rem;">📌 ${l}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+      el.innerHTML = html;
+    } catch (e) {
+      el.innerHTML = `<div class="alerta erro" style="display:block">Erro ao carregar localidades: ${e.message}</div>`;
+    }
+  }
+
+  // ─── LUGARES (BD) ────────────────────────────────────────────
+  async function carregarLugares() {
+    const el = document.getElementById('listaLugares');
+    el.innerHTML = '<div class="carregando"><span class="loading-spinner"></span>A carregar...</div>';
+    try {
+      const res = await fetch(`${API_URL}/db/lugares`, { headers });
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const lugares = await res.json();
+
+      if (lugares.length === 0) {
+        el.innerHTML = '<div class="vazio"><span>📭</span>Nenhum lugar na base de dados. Adiciona um!</div>';
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="tabela-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Distrito</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${lugares.map(l => `
+                <tr>
+                  <td style="color: var(--cinza-texto); font-size: 0.82rem;">#${l.id}</td>
+                  <td><strong>${l.nome}</strong></td>
+                  <td><span class="tag-distrito">${l.distrito_nome || l.distrito || '—'}</span></td>
+                  <td>
+                    <div class="acoes">
+                      <button class="btn-editar" onclick="abrirEditar(${l.id}, '${l.nome}', '${l.distrito_nome || l.distrito || ''}')">✏️ Editar</button>
+                      <button class="btn-apagar" onclick="abrirApagar(${l.id})">🗑️ Remover</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } catch (e) {
+      el.innerHTML = `<div class="alerta erro" style="display:block">Erro ao carregar lugares: ${e.message}</div>`;
+    }
+  }
+
+  // ─── ADICIONAR ───────────────────────────────────────────────
+  async function adicionarLugar() {
+    const nome = document.getElementById('inputNome').value.trim();
+    const distrito = document.getElementById('selectDistrito').value;
+
+    if (!nome) return mostrarAlerta('Por favor, insere o nome do lugar.', 'erro', 'alertaForm');
+    if (!distrito) return mostrarAlerta('Por favor, seleciona um distrito.', 'erro', 'alertaForm');
+
+    try {
+      const res = await fetch(`${API_URL}/db/lugares`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ nome, distrito_nome: distrito })
+      });
+
+      if (res.status === 400) {
+        const err = await res.json();
+        return mostrarAlerta(err.detail || 'Lugar já existe.', 'erro', 'alertaForm');
+      }
+      if (!res.ok) throw new Error('Erro ' + res.status);
+
+      document.getElementById('inputNome').value = '';
+      document.getElementById('selectDistrito').value = '';
+      mostrarAlerta(`✅ Lugar "${nome}" adicionado com sucesso!`, 'sucesso', 'alertaForm');
+    } catch (e) {
+      mostrarAlerta('Erro ao adicionar lugar: ' + e.message, 'erro', 'alertaForm');
+    }
+  }
+
+  // ─── PESQUISAR ───────────────────────────────────────────────
+  async function pesquisar() {
+  const q = document.getElementById('inputPesquisa').value.trim();
+  const el = document.getElementById('resultadosPesquisa');
+
+  if (!q) return;
+
+  el.innerHTML = '<div class="carregando">A pesquisar...</div>';
+
+  try {
+    const res = await fetch(
+      `${API_URL}/buscar?q=${encodeURIComponent(q)}&limit=50`,
+      { headers }
+    );
+
+    if (!res.ok) throw new Error('Erro ' + res.status);
+
+    const dados = await res.json();
+
+    if (!dados.resultados || dados.resultados.length === 0) {
+      el.innerHTML = `
+        <div class="vazio">
+          <span>🔍</span>
+          Nenhum resultado encontrado.
+        </div>
+      `;
+      return;
+    }
+
+    el.innerHTML = `
+      <h3 style="margin-bottom:15px;">
+        ${dados.total} resultado(s) encontrado(s)
+      </h3>
+
+      <div class="grid">
+        ${dados.resultados.map(item => `
+          <div class="card">
+            <div class="card-icon">📍</div>
+            <div class="card-nome">${item.nome}</div>
+            <div class="card-detalhe">
+              Distrito: ${item.distrito_nome}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+  } catch (e) {
+    el.innerHTML = `
+      <div class="alerta erro" style="display:block">
+        Erro: ${e.message}
+      </div>
+    `;
+  }
+}
+
+  // ─── ESTATÍSTICAS ────────────────────────────────────────────
+  async function carregarEstatisticas() {
+    const el = document.getElementById('conteudoEstatisticas');
+    el.innerHTML = '<div class="carregando"><span class="loading-spinner"></span>A carregar...</div>';
+    try {
+      const res = await fetch(`${API_URL}/estatisticas`, { headers });
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      const dados = await res.json();
+
+      el.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-numero">${dados.total_distritos || 7}</div>
+            <div class="stat-label">Distritos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-numero">${dados.total_localidades || '—'}</div>
+            <div class="stat-label">Localidades</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-numero">${dados.media_por_distrito ? Math.round(dados.media_por_distrito) : '—'}</div>
+            <div class="stat-label">Média por Distrito</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-numero">${dados.distrito_mais_localidades?.nome || '—'}</div>
+            <div class="stat-label">Maior Distrito</div>
+          </div>
+        </div>
+        ${dados.por_distrito ? `
+          <div class="tabela-container">
+            <table>
+              <thead><tr><th>Distrito</th><th>Nº de Localidades</th></tr></thead>
+              <tbody>
+                ${Object.entries(dados.por_distrito).map(([d, n]) => `
+                  <tr><td>${d}</td><td><strong>${n}</strong></td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
+      `;
+    } catch (e) {
+      el.innerHTML = `<div class="alerta erro" style="display:block">Erro ao carregar estatísticas: ${e.message}</div>`;
+    }
+  }
+
+  // ─── EDITAR ──────────────────────────────────────────────────
+  function abrirEditar(id, nome, distrito) {
+    document.getElementById('editId').value = id;
+    document.getElementById('editNome').value = nome;
+    document.getElementById('editDistrito').value = distrito;
+    document.getElementById('modalEditar').classList.add('aberto');
+  }
+
+  function fecharModal() {
+    document.getElementById('modalEditar').classList.remove('aberto');
+  }
+
+  async function guardarEdicao() {
+    const id = document.getElementById('editId').value;
+    const nome = document.getElementById('editNome').value.trim();
+    const distrito = document.getElementById('editDistrito').value;
+
+    if (!nome) return mostrarAlerta('Nome não pode estar vazio.', 'erro');
+
+    try {
+      const res = await fetch(`${API_URL}/db/lugares/${id}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ nome, distrito_nome: distrito })
+      });
+
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      fecharModal();
+      mostrarAlerta(`✅ Lugar atualizado com sucesso!`, 'sucesso');
+      carregarLugares();
+    } catch (e) {
+      mostrarAlerta('Erro ao editar: ' + e.message, 'erro');
+    }
+  }
+
+  // ─── APAGAR ──────────────────────────────────────────────────
+  function abrirApagar(id) {
+    document.getElementById('apagarId').value = id;
+    document.getElementById('modalApagar').classList.add('aberto');
+  }
+
+  function fecharModalApagar() {
+    document.getElementById('modalApagar').classList.remove('aberto');
+  }
+
+  async function confirmarApagar() {
+    const id = document.getElementById('apagarId').value;
+    try {
+      const res = await fetch(`${API_URL}/db/lugares/${id}`, {
+        method: 'DELETE',
+        headers
+      });
+
+      if (!res.ok) throw new Error('Erro ' + res.status);
+      fecharModalApagar();
+      mostrarAlerta('✅ Lugar removido com sucesso!', 'sucesso');
+      carregarLugares();
+    } catch (e) {
+      mostrarAlerta('Erro ao remover: ' + e.message, 'erro');
+      fecharModalApagar();
+    }
+  }
+
+  // ─── INICIALIZAÇÃO ───────────────────────────────────────────
+  verificarStatus();
+  carregarDistritos();
+  setInterval(verificarStatus, 30000);
+</script>
+
+</body>
+</html>
